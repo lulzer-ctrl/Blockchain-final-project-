@@ -1,0 +1,127 @@
+<!-- Member 1 Suril Shah -->
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VINChain - Export Vehicle Ledger</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">&#9939;</span> VINChain <small>Permissioned ledger for exported used vehicles</small></div>
+  <nav id="tabs">
+    <button data-tab="dash" class="active">Dashboard</button>
+    <button data-tab="verify">Verify vehicle</button>
+    <button data-tab="submit">Submit event</button>
+    <button data-tab="explorer">Block explorer</button>
+    <button data-tab="security">Security lab</button>
+  </nav>
+</header>
+<div id="toast"></div>
+<main>
+
+<!-- ============ DASHBOARD ============ -->
+<section id="dash" class="tab active">
+  <div class="cards" id="stats"></div>
+  <div class="row">
+    <div class="panel grow">
+      <h2>Consortium nodes <span class="hint">validators: proposer rotates; a block needs &gt;2/3 endorsements</span></h2>
+      <div id="nodes" class="nodes"></div>
+    </div>
+    <div class="panel side">
+      <h2>Ledger actions</h2>
+      <button class="btn primary" id="btnDemo">Load demo scenario</button>
+      <button class="btn danger" id="btnReset">Reset ledger</button>
+      <p class="hint">The demo registers 3 vehicles: one honest export, one financed (lien) and one stolen vehicle, and shows the fraud attempts being rejected.</p>
+      <div id="demoLog"></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="panel grow">
+      <h2>Pending events (mempool) <button class="btn primary sm" id="btnSeal">Seal block</button></h2>
+      <div id="mempool"></div>
+      <div id="sealLog"></div>
+    </div>
+    <div class="panel grow">
+      <h2>Rejected submissions <span class="hint">audit log of blocked fraud</span></h2>
+      <div id="rejected"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VERIFY ============ -->
+<section id="verify" class="tab">
+  <div class="panel">
+    <h2>Check a vehicle by VIN <span class="hint">what a buyer, lender or customs officer would do</span></h2>
+    <form id="vinForm" class="inline">
+      <input id="vinInput" placeholder="17-character VIN" maxlength="17" autocomplete="off">
+      <button class="btn primary">Verify</button>
+    </form>
+    <div id="vinList" class="chips"></div>
+  </div>
+  <div id="vinResult"></div>
+</section>
+
+<!-- ============ SUBMIT ============ -->
+<section id="submit" class="tab">
+  <div class="row">
+    <div class="panel grow">
+      <h2>Sign &amp; submit an event</h2>
+      <p class="hint">Pick the organisation acting. Its private key signs the event; every validator re-checks the signature, the organisation's role and the business rules before the event can enter a block.</p>
+      <form id="evForm" class="form">
+        <label>Event type <select id="evType"></select></label>
+        <label>Acting organisation <select id="evOrg"></select></label>
+        <label>VIN <input id="evVin" maxlength="17" placeholder="17-character VIN" autocomplete="off"></label>
+        <div id="evFields"></div>
+        <button class="btn primary">Sign &amp; submit</button>
+      </form>
+      <div id="evMsg"></div>
+    </div>
+    <div class="panel side">
+      <h2>Register a party <span class="hint">personal data stays off-chain</span></h2>
+      <p class="hint">Demo only: enter fictional names and addresses, never real personal data.</p>
+      <form id="partyForm" class="form">
+        <label>Name <input id="pName" required></label>
+        <label>Address <input id="pAddr"></label>
+        <label>ID / licence no. <input id="pId"></label>
+        <button class="btn">Create commitment</button>
+      </form>
+      <div id="partyMsg"></div>
+      <h3>Known parties</h3>
+      <div id="partyList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPLORER ============ -->
+<section id="explorer" class="tab">
+  <div class="panel"><h2>Blocks (newest first)</h2><div id="blocks"></div></div>
+</section>
+
+<!-- ============ SECURITY ============ -->
+<section id="security" class="tab">
+  <div class="row">
+    <div class="panel grow">
+      <h2>Verify every node <button class="btn sm" id="btnVerify">Re-verify all</button></h2>
+      <div id="verifyOut"></div>
+    </div>
+    <div class="panel grow">
+      <h2>Attack simulation</h2>
+      <p class="hint">An insider edits an old event on one node's copy of the ledger. Hash links, Merkle roots and signatures make this instantly detectable; the other nodes keep the correct history and the node can heal itself.</p>
+      <form id="tamperForm" class="inline">
+        <select id="tNode"></select>
+        <input id="tBlock" type="number" min="1" value="1" style="width:90px" title="block number">
+        <button class="btn danger">Tamper</button>
+      </form>
+      <div id="tMsg"></div>
+      <h3>Public anchor <span class="hint">hash only - could be published on a public chain</span></h3>
+      <pre id="anchor" class="code"></pre>
+    </div>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
