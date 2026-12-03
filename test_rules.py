@@ -1,3 +1,5 @@
+# Member 1 Suril Shah
+
 import pytest
 from conftest import VIN, export_ready, register
 from vinchain.rules import RuleError, make_vin, valid_vin, vin_check_digit
