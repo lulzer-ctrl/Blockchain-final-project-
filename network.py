@@ -1,7 +1,7 @@
 """Simulated consortium network: several nodes, a shared mempool, block sealing
 with round-robin proposer + endorsements, tamper detection and healing.
 
-Member 1: consensus orchestration and persistence.
+Member 1 Suril Shah: consensus orchestration and persistence.
 """
 from __future__ import annotations
 
