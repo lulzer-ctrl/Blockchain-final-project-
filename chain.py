@@ -1,6 +1,6 @@
 """Blockchain ledger with permissioned proof-of-authority consensus.
 
-Member 1 (Blockchain core): genesis, block building, full-chain validation,
+Member 1 Suril Shah: (Blockchain core): genesis, block building, full-chain validation,
 round-robin proposer + >2/3 validator endorsement (BFT-style quorum),
 longest-valid-chain replacement and the derived vehicle state.
 """
