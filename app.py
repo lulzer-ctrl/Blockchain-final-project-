@@ -1,6 +1,6 @@
 """VINChain web application (Flask).  Run:  python app.py  ->  http://127.0.0.1:5000
 
-Member 1 (Application / UI / API): REST endpoints + single-page interface.
+Member 1 Suril Shah: (Application / UI / API): REST endpoints + single-page interface.
 """
 from __future__ import annotations
 
