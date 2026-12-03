@@ -1,6 +1,6 @@
 """Business rules ("smart-contract logic") enforced by every validator.
 
-Member 1 (Rules): VIN validation and the per-vehicle state
+Member 1 Suril Shah: (Rules): VIN validation and the per-vehicle state
 machine that rejects stolen / lien-encumbered / duplicated exports.
 """
 from __future__ import annotations
