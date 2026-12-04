@@ -6,7 +6,7 @@ lien-encumbered vehicles can no longer be exported on forged or duplicated paper
 It implements the use case from our research proposal.
 
 > Group members: Suril Shah | 100972725
-> Magan Jama | 100981733
+> | Magan Jama | 100981733
 
 ## VIN handling
 Any real North-American VIN is accepted (17 characters, no I/O/Q, valid ISO 3779 check digit). For vehicles from other markets that have no check digit, run with `VINCHAIN_STRICT_VIN=0` to check the format only.
