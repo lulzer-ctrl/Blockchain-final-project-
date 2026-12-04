@@ -5,7 +5,8 @@ vehicle (by VIN) from a Canadian seller to an overseas buyer, so that stolen or
 lien-encumbered vehicles can no longer be exported on forged or duplicated paperwork.
 It implements the use case from our research proposal.
 
-> Group members:\ Suril Shah | 100972725
+> Group members: Suril Shah | 100972725
+> Magan Jama | 100981733
 
 ## VIN handling
 Any real North-American VIN is accepted (17 characters, no I/O/Q, valid ISO 3779 check digit). For vehicles from other markets that have no check digit, run with `VINCHAIN_STRICT_VIN=0` to check the format only.
@@ -89,6 +90,7 @@ right-to-erasure, and the REST API.
 | Member | Files |
 
 | Suril Shah | vinchain/chain.py | vinchain/rules.py | vinchain/network.py | app.py | templates?index.html | tests/chain.py | tests/rules.py | tests/network.py
+| Mgan Jama | vinchain/crypto.py | vinchain/demo.py | vinchain/models.py | templates?app.js | templates?style.cc | tests/confest.py | tests/crypto.py | tests/test_api.py
 
 ## References
 - Nakamoto, S. (2008). Bitcoin: A Peer-to-Peer Electronic Cash System (hash-linked blocks, Merkle trees).
