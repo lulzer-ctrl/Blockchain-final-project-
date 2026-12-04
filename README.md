@@ -5,8 +5,7 @@ vehicle (by VIN) from a Canadian seller to an overseas buyer, so that stolen or
 lien-encumbered vehicles can no longer be exported on forged or duplicated paperwork.
 It implements the use case from our research proposal.
 
-> Group members: Suril Shah | 100972725
-> | Magan Jama | 100981733
+> Group members: Suril Shah (100972725) and Magan Jama (100981733)
 
 ## VIN handling
 Any real North-American VIN is accepted (17 characters, no I/O/Q, valid ISO 3779 check digit). For vehicles from other markets that have no check digit, run with `VINCHAIN_STRICT_VIN=0` to check the format only.
@@ -52,7 +51,7 @@ vinchain/rules.py     VIN validation, role permissions, vehicle state machine (b
 vinchain/chain.py     Blockchain: genesis, block validation, PoA/BFT quorum, fork choice, queries
 vinchain/network.py   4 validator nodes, mempool, sealing, tamper/heal, persistence, off-chain store
 vinchain/demo.py      Scripted scenario: honest export + lien fraud + stolen-vehicle fraud
-tests/                58 pytest tests (crypto, rules, chain, network, API)
+tests/                59 pytest tests (crypto, rules, chain, network, API)
 ```
 
 **Event flow:** an organisation signs an event with its private key -> validators check
@@ -77,7 +76,7 @@ for privacy - BFT-style quorum - public hash anchoring.
 > logic is identical.
 
 ## Testing 
-`python -m pytest -q` -> 58 tests including edge cases: invalid/duplicate VINs, forged
+`python -m pytest -q` -> 59 tests including edge cases: invalid/duplicate VINs, forged
 signatures, wrong role, replayed events, lien/stolen/odometer rules, tampered
 events/headers/links/removed blocks, re-hashed blocks without validator signatures,
 duplicated endorsements, non-validator endorsements, offline validators (1 offline = ok,
@@ -88,9 +87,9 @@ right-to-erasure, and the REST API.
 ## Team split (for GitHub contributions)
 
 | Member | Files |
-
-| Suril Shah | vinchain/chain.py | vinchain/rules.py | vinchain/network.py | app.py | templates?index.html | tests/chain.py | tests/rules.py | tests/network.py
-| Mgan Jama | vinchain/crypto.py | vinchain/demo.py | vinchain/models.py | templates?app.js | templates?style.cc | tests/confest.py | tests/crypto.py | tests/test_api.py
+|---|---|
+| Suril Shah | `vinchain/chain.py`, `vinchain/rules.py`, `vinchain/network.py`, `app.py`, `templates/index.html`, `tests/test_chain.py`, `tests/test_rules.py`, `tests/test_network.py` |
+| Magan Jama | `vinchain/crypto.py`, `vinchain/models.py`, `vinchain/demo.py`, `static/app.js`, `static/style.css`, `tests/conftest.py`, `tests/test_crypto.py`, `tests/test_api.py` |
 
 ## References
 - Nakamoto, S. (2008). Bitcoin: A Peer-to-Peer Electronic Cash System (hash-linked blocks, Merkle trees).
