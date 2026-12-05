@@ -88,8 +88,8 @@ right-to-erasure, and the REST API.
 
 | Member | Files |
 |---|---|
-| Suril Shah | `vinchain/chain.py`, `vinchain/rules.py`, `vinchain/network.py`, `app.py`, `templates/index.html`, `tests/test_chain.py`, `tests/test_rules.py`, `tests/test_network.py` |
-| Magan Jama | `vinchain/crypto.py`, `vinchain/models.py`, `vinchain/demo.py`, `static/app.js`, `static/style.css`, `tests/conftest.py`, `tests/test_crypto.py`, `tests/test_api.py` |
+| Suril Shah | `vinchain/chain.py`, `vinchain/rules.py`, `vinchain/network.py`, `app.py`, `templates/index.html`, `tests/test_chain.py`, `tests/test_rules.py`, `tests/test_network.py` | .gitignore | requirements.txt
+| Magan Jama | `vinchain/crypto.py`, `vinchain/models.py`, `vinchain/demo.py`, `static/app.js`, `static/style.css`, `tests/conftest.py`, `tests/test_crypto.py`, `tests/test_api.py` | pytest.ini
 
 ## References
 - Nakamoto, S. (2008). Bitcoin: A Peer-to-Peer Electronic Cash System (hash-linked blocks, Merkle trees).
